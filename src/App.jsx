@@ -1,6 +1,12 @@
 
 import { useState, useEffect } from "react";
-import { getHealth } from "./api";
+import {
+  getHealth,
+  getTasks,
+  addTask,
+  updateTask,
+  deleteTask,
+} from "./api";
 import "./App.css";
 
 function App() {
@@ -8,45 +14,73 @@ function App() {
   const [taskInput, setTaskInput] = useState("");
   const [backendStatus, setBackendStatus] = useState("Checking...");
   const [backendInstance, setBackendInstance] = useState("");
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    getHealth()
-      .then((data) => {
-        setBackendStatus("Connected");
-        setBackendInstance(data.hostname || "Backend Connected");
-      })
-      .catch(() => {
-        setBackendStatus("Waiting for API connection");
-      });
+    checkBackend();
+    loadTasks();
   }, []);
 
-  const addTask = (e) => {
+  const checkBackend = async () => {
+    try {
+      const data = await getHealth();
+      setBackendStatus("Connected");
+      setBackendInstance(data.hostname || "Backend Connected");
+    } catch {
+      setBackendStatus("Disconnected");
+    }
+  };
+
+  const loadTasks = async () => {
+    try {
+      const data = await getTasks();
+      setTasks(data);
+    } catch {
+      setError("Unable to load tasks. Check backend connection.");
+    }
+  };
+
+  const handleAddTask = async (e) => {
     e.preventDefault();
 
     if (!taskInput.trim()) return;
 
-    const newTask = {
-      id: Date.now(),
-      title: taskInput,
-      completed: false,
-    };
-
-    setTasks([...tasks, newTask]);
-    setTaskInput("");
+    try {
+      const newTask = await addTask(taskInput.trim());
+      setTasks([newTask, ...tasks]);
+      setTaskInput("");
+      setError("");
+    } catch {
+      setError("Unable to add task.");
+    }
   };
 
-  const toggleTask = (id) => {
-    setTasks(
-      tasks.map((task) =>
-        task.id === id
-          ? { ...task, completed: !task.completed }
-          : task
-      )
-    );
+  const handleToggleTask = async (task) => {
+    try {
+      const updatedTask = await updateTask(
+        task.id,
+        !task.completed
+      );
+
+      setTasks(
+        tasks.map((item) =>
+          item.id === task.id ? updatedTask : item
+        )
+      );
+      setError("");
+    } catch {
+      setError("Unable to update task.");
+    }
   };
 
-  const deleteTask = (id) => {
-    setTasks(tasks.filter((task) => task.id !== id));
+  const handleDeleteTask = async (id) => {
+    try {
+      await deleteTask(id);
+      setTasks(tasks.filter((task) => task.id !== id));
+      setError("");
+    } catch {
+      setError("Unable to delete task.");
+    }
   };
 
   return (
@@ -57,7 +91,7 @@ function App() {
       </header>
 
       <main>
-        <form onSubmit={addTask}>
+        <form onSubmit={handleAddTask}>
           <input
             type="text"
             placeholder="Enter a new task..."
@@ -66,6 +100,8 @@ function App() {
           />
           <button type="submit">Add Task</button>
         </form>
+
+        {error && <p>{error}</p>}
 
         <h2>My Tasks ({tasks.length})</h2>
 
@@ -80,11 +116,11 @@ function App() {
             </span>
 
             <div>
-              <button onClick={() => toggleTask(task.id)}>
+              <button onClick={() => handleToggleTask(task)}>
                 {task.completed ? "Undo" : "Done"}
               </button>
 
-              <button onClick={() => deleteTask(task.id)}>
+              <button onClick={() => handleDeleteTask(task.id)}>
                 Delete
               </button>
             </div>
