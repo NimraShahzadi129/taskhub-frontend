@@ -1,56 +1,16 @@
-# TaskHub Frontend
+# React + Vite
 
-TaskHub is a simple task management application built with React and Vite.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## Features
-- List all tasks.
-- Add new tasks.
-- Mark tasks as completed or incomplete.
-- Delete tasks.
-- Display the backend instance hostname.
+Currently, two official plugins are available:
 
-## Technologies
-- React
-- JavaScript
-- Vite
-- CSS
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Run Locally
+## React Compiler
 
-1. Clone the repository.
-2. Install dependencies:
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-```bash
-npm install
-```
+## Expanding the ESLint configuration
 
-3. Create a `.env` file using `.env.example` as a template.
-4. Configure the backend API URL in `.env`.
-5. Start the development server:
-
-```bash
-npm run dev
-```
-
-## Environment Variables
-
-| Variable | Description |
-|---|---|
-| VITE_API_BASE_URL | Backend API base URL |
-
-Example:
-
-```env
-VITE_API_BASE_URL=http://localhost:3000
-```
-
-## Deployment
-
-The frontend will be deployed using Azure Static Web Apps with GitHub Actions CI/CD.
-
-Production and staging environments will be configured through deployment workflows.
-
-## License
-
-This project is created for academic purposes.# taskhub-frontend
-React frontend for TaskHub task management application
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
