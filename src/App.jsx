@@ -1,10 +1,24 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { getHealth } from "./api";
 import "./App.css";
 
 function App() {
   const [tasks, setTasks] = useState([]);
   const [taskInput, setTaskInput] = useState("");
+  const [backendStatus, setBackendStatus] = useState("Checking...");
+  const [backendInstance, setBackendInstance] = useState("");
+
+  useEffect(() => {
+    getHealth()
+      .then((data) => {
+        setBackendStatus("Connected");
+        setBackendInstance(data.hostname || "Backend Connected");
+      })
+      .catch(() => {
+        setBackendStatus("Waiting for API connection");
+      });
+  }, []);
 
   const addTask = (e) => {
     e.preventDefault();
@@ -55,7 +69,9 @@ function App() {
 
         <h2>My Tasks ({tasks.length})</h2>
 
-        {tasks.length === 0 && <p>No tasks yet. Add your first task!</p>}
+        {tasks.length === 0 && (
+          <p>No tasks yet. Add your first task!</p>
+        )}
 
         {tasks.map((task) => (
           <div className="task" key={task.id}>
@@ -77,7 +93,8 @@ function App() {
       </main>
 
       <footer>
-        Backend Instance: Waiting for API connection
+        Backend Instance: {backendStatus}
+        {backendInstance && ` (${backendInstance})`}
       </footer>
     </div>
   );
