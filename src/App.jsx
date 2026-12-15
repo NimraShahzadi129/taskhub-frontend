@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://9.234.41.140'
+const API_URL = 'https://inches-are-delaware-sim.trycloudflare.com'
 
 function App() {
   const [tasks, setTasks] = useState([])
