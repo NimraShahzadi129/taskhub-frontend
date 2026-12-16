@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 
-const API_URL = 'https://moses-trains-versions-introduce.trycloudflare.com'
+const API_URL = 'https:// nimra.duckdns.org/api/tasks'
 
 function App() {
   const [tasks, setTasks] = useState([])
